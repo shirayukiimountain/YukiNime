@@ -1,4 +1,5 @@
 import { CONFIG } from './config.js';
+import { fetchWithProxy, isProxyEnabled } from './proxy.js';
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -51,7 +52,7 @@ export async function fetchHtml(url, options = {}) {
     const timer = setTimeout(() => controller.abort(), timeoutMs);
 
     try {
-      const response = await fetch(url, {
+      const response = await fetchWithProxy(url, {
         method: 'GET',
         redirect: 'follow',
         signal: controller.signal,
@@ -82,8 +83,12 @@ export async function fetchHtml(url, options = {}) {
       };
     } catch (error) {
       lastError = error;
+      const proxyChallengeRetryable = isProxyEnabled() && error?.status === 403;
       const nonRetryable =
-        error?.status >= 400 && error?.status < 500 && error?.status !== 429;
+        error?.status >= 400 &&
+        error?.status < 500 &&
+        error?.status !== 429 &&
+        !proxyChallengeRetryable;
       if (nonRetryable || attempt === retries) {
         break;
       }

@@ -9,7 +9,7 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  serverExternalPackages: ['cheerio'],
+  serverExternalPackages: ['cheerio', 'undici'],
   outputFileTracingRoot: path.resolve(__dirname, '..'),
   experimental: {
     externalDir: true,

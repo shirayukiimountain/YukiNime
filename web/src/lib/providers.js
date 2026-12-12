@@ -29,7 +29,7 @@ export function normalizeProvider(value) {
 }
 
 export function inferProviderFromId(id) {
-  return String(id || '').toLowerCase() === 'anichin' ? 'anichin' : DEFAULT_PROVIDER;
+  return String(id || '').toLowerCase() === 'anichin' ? 'anichin' : 'kuramanime';
 }
 
 export function getProviderMeta(id) {

@@ -16,6 +16,36 @@ node src/index.js episode 5276/daxia-shou-mu-ren 1
 npm run web:dev                # Next.js app (player + API)
 ```
 
+## Outbound proxy
+
+If the host IP is blocked by Cloudflare, configure an outbound HTTP/HTTPS
+proxy. Credentials are read from environment variables or a local file and are
+never hardcoded in the repository.
+
+```bash
+# One proxy
+export SCRAPER_PROXY_URL='http://user:pass@host:3129'
+
+# Or a comma/newline-separated rotation pool
+export SCRAPER_PROXY_URLS='http://user:pass@host1:3129,http://user:pass@host2:3129'
+
+# Or a file containing one proxy URL per line
+export SCRAPER_PROXY_LIST_FILE='/absolute/path/to/proxies.txt'
+chmod 600 /absolute/path/to/proxies.txt
+```
+
+Supported formats are `http://user:pass@host:port` and
+`https://user:pass@host:port`. Lines without a scheme are treated as HTTP.
+The scraper rotates through the pool on each request and retries transient
+network errors and Cloudflare 403/429 responses with the next proxy.
+
+Kuramanime uses the proxy pool automatically when configured. Anichin stays
+direct by default because it is reachable without a proxy; set
+`SCRAPER_PROXY_ANICHIN=1` if it should use the same pool too.
+
+For the Next.js app, set the same variables in `web/.env.local` or in the
+process manager environment before running `npm run web:start`.
+
 ## Stream playback
 
 Episode streams are gated behind a client-side handshake on the source site.

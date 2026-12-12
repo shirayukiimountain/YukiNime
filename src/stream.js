@@ -1,4 +1,5 @@
 import { CONFIG } from './config.js';
+import { createScopedFetcher } from './proxy.js';
 
 const STREAM_TTL_MS = 8 * 60 * 1000;
 const MAX_CACHE = 60;
@@ -25,11 +26,11 @@ function setCached(key, value) {
   streamCache.set(key, { value, expiresAt: Date.now() + STREAM_TTL_MS });
 }
 
-async function request(url, options = {}) {
+async function request(url, options = {}, fetcher = fetch) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 20_000);
   try {
-    return await fetch(url, {
+    return await fetcher(url, {
       ...options,
       headers: { 'User-Agent': UA, ...(options.headers || {}) },
       signal: controller.signal,
@@ -40,18 +41,18 @@ async function request(url, options = {}) {
   }
 }
 
-async function getAuthEnv() {
+async function getAuthEnv(fetcher = fetch) {
   if (envCache.value && Date.now() < envCache.expiresAt) return envCache.value;
   let jsName = 'wzl3ClXO8shDECR';
   try {
-    const signalRes = await request(`${CONFIG.baseUrl}/assets/js/arc-signal.min.js?v=169`);
+    const signalRes = await request(`${CONFIG.baseUrl}/assets/js/arc-signal.min.js?v=169`, {}, fetcher);
     const signalText = await signalRes.text();
     const fMatch = signalText.match(/f\s*=\s*"([^"]+)"/);
     if (fMatch) jsName = fMatch[1];
   } catch {
     /* keep default */
   }
-  const text = await request(`${CONFIG.baseUrl}/assets/js/${jsName}.js`).then((r) => r.text());
+  const text = await request(`${CONFIG.baseUrl}/assets/js/${jsName}.js`, {}, fetcher).then((r) => r.text());
   const pick = (key, fallback) => {
     const m = text.match(new RegExp(`${key}\\s*:\\s*['"]([^'"]+)['"]`));
     return m ? m[1] : fallback;
@@ -83,13 +84,13 @@ function parseStreamSources(html) {
   return { sources, hls };
 }
 
-async function handshake(id, slug, episode, server) {
-  const env = await getAuthEnv();
+async function handshake(id, slug, episode, server, fetcher = fetch) {
+  const env = await getAuthEnv(fetcher);
   const epUrl = `${CONFIG.baseUrl}/anime/${encodeURIComponent(id)}/${encodeURIComponent(
     slug
   )}/episode/${encodeURIComponent(episode)}`;
 
-  const pageRes = await request(epUrl);
+  const pageRes = await request(epUrl, {}, fetcher);
   if (!pageRes.ok) throw new Error(`Gagal membuka halaman episode: HTTP ${pageRes.status}`);
   const html = await pageRes.text();
   const csrf = html.match(/name="csrf-token" content="([^"]+)"/)?.[1] || '';
@@ -105,7 +106,7 @@ async function handshake(id, slug, episode, server) {
       'X-Requested-With': 'XMLHttpRequest',
       'X-CSRF-TOKEN': csrf,
     },
-  });
+  }, fetcher);
   if (!tokenRes.ok) throw new Error(`Gagal mengambil auth token: HTTP ${tokenRes.status}`);
   const pageToken = (await tokenRes.text()).trim();
 
@@ -122,7 +123,7 @@ async function handshake(id, slug, episode, server) {
       'Content-Type': 'application/x-www-form-urlencoded',
     },
     body: `authorization=${encodeURIComponent(BEARER_TOKEN)}`,
-  });
+  }, fetcher);
   if (!postRes.ok) throw new Error(`Handshake player gagal: HTTP ${postRes.status}`);
   const payload = await postRes.text();
   const parsed = parseStreamSources(payload);
@@ -145,13 +146,14 @@ export async function resolveStream({ id, slug, episode, server = null }) {
   if (inflight.has(key)) return inflight.get(key);
 
   const task = (async () => {
-    let attempt = await handshake(id, slug, episode, server);
+    const { fetcher } = createScopedFetcher();
+    let attempt = await handshake(id, slug, episode, server, fetcher);
     // Fallback: if chosen server has no sources, try the other known servers.
     if (attempt.sources.length === 0 && !attempt.hls) {
       for (const srv of ['kuramadrive', 'mega', 'doodstream', 'filemoon']) {
         if (srv === attempt.usedServer) continue;
         try {
-          const alt = await handshake(id, slug, episode, srv);
+          const alt = await handshake(id, slug, episode, srv, fetcher);
           if (alt.sources.length || alt.hls) {
             attempt = alt;
             break;

@@ -1,8 +1,12 @@
 import * as cheerio from 'cheerio';
 import { ANICHIN_CONFIG } from './config.js';
+import { fetchWithProxy } from '../../proxy.js';
 
 const BASE_URL = ANICHIN_CONFIG.baseUrl;
 const PROVIDER_ID = ANICHIN_CONFIG.provider;
+const USE_PROXY =
+  String(process.env.SCRAPER_PROXY_ANICHIN || '').toLowerCase() === '1' ||
+  String(process.env.SCRAPER_PROXY_ANICHIN || '').toLowerCase() === 'true';
 
 function cleanText(raw = '') {
   return String(raw || '')
@@ -44,7 +48,7 @@ export async function fetchAnichinHtml(url, headers = {}) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), ANICHIN_CONFIG.requestTimeoutMs);
     try {
-      const res = await fetch(url, {
+      const requestOptions = {
         method: 'GET',
         redirect: 'follow',
         headers: {
@@ -55,10 +59,14 @@ export async function fetchAnichinHtml(url, headers = {}) {
           ...headers,
         },
         signal: controller.signal,
-      });
+      };
+      const res = await (USE_PROXY
+        ? fetchWithProxy(url, requestOptions)
+        : fetch(url, requestOptions));
       clearTimeout(timer);
       if (!res.ok) {
-        if (res.status >= 500 && attempt < ANICHIN_CONFIG.retryCount) {
+        const proxyChallengeRetryable = USE_PROXY && [403, 429].includes(res.status);
+        if ((res.status >= 500 || proxyChallengeRetryable) && attempt < ANICHIN_CONFIG.retryCount) {
           await new Promise((r) => setTimeout(r, ANICHIN_CONFIG.retryDelayMs * (attempt + 1)));
           continue;
         }
