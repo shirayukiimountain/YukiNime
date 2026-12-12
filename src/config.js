@@ -1,0 +1,31 @@
+export const CONFIG = {
+  author: 'shirayuki',
+  source: 'v20.kuramanime.ing',
+  baseUrl: 'https://v20.kuramanime.ing',
+  userAgent:
+    'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  requestTimeoutMs: 20000,
+  retryCount: 3,
+  retryDelayMs: 1000,
+  quickKinds: ['ongoing', 'finished', 'upcoming', 'movie', 'donghua', 'all'],
+  validOrders: [
+    'updated',
+    'latest',
+    'popular',
+    'most_viewed',
+    'ascending',
+    'descending',
+    'oldest',
+  ],
+  scheduleDays: [
+    'all',
+    'monday',
+    'tuesday',
+    'wednesday',
+    'thursday',
+    'friday',
+    'saturday',
+    'sunday',
+    'random',
+  ],
+};

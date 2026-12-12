@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes spinSoft {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .crystal { animation: floatSlow 4.2s ease-in-out infinite; }
+    .ring { transform-origin: 60px 60px; animation: spinSoft 22s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .crystal, .ring { animation: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3E2E6E" />
+      <stop offset="100%" stop-color="#1E1736" />
+    </linearGradient>
+    <radialGradient id="glow1" cx="60" cy="60" r="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C4B0FF" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#C4B0FF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="120" height="120" rx="22" fill="url(#bg1)" />
+  <circle cx="60" cy="60" r="44" fill="url(#glow1)" />
+  <circle class="ring" cx="60" cy="60" r="36" stroke="#C4B0FF" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="6 8" />
+  <g class="crystal" stroke="#F4F0FC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 6-point Yuki snowflake crest -->
+    <line x1="60" y1="30" x2="60" y2="90" />
+    <line x1="34" y1="45" x2="86" y2="75" />
+    <line x1="86" y1="45" x2="34" y2="75" />
+    <path d="M53 38L60 44L67 38" />
+    <path d="M53 82L60 76L67 82" />
+    <path d="M40 53L46 52L43 45" />
+    <path d="M80 67L74 68L77 75" />
+    <path d="M80 53L74 52L77 45" />
+    <path d="M40 67L46 68L43 75" />
+    <polygon points="60,51 68,60 60,69 52,60" fill="#8C6BF2" stroke="#F4F0FC" />
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" fill="none">
+  <defs>
+    <linearGradient id="pfGrad" x1="0" y1="0" x2="240" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#221B3D" />
+      <stop offset="100%" stop-color="#110D1F" />
+    </linearGradient>
+    <radialGradient id="pfGlow" cx="120" cy="145" r="95" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8C6BF2" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#8C6BF2" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="240" height="360" fill="url(#pfGrad)" />
+  <circle cx="120" cy="145" r="95" fill="url(#pfGlow)" />
+  <rect x="14" y="14" width="212" height="332" rx="14" stroke="#322854" stroke-width="1.2" />
+  <circle cx="120" cy="152" r="42" fill="#1A1430" stroke="#4B3D78" stroke-width="1.2" />
+  <path d="M104 134H112L121 150V168H114V153L104 134Z" fill="#F4F0FC" />
+  <path d="M124 135L140 145L124 155V135Z" fill="#8C6BF2" />
+  <text x="120" y="232" text-anchor="middle" fill="#C4B0FF" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="3">YUKIANIME</text>
+</svg>

@@ -1,0 +1,25 @@
+{
+  "name": "kuramanime-scraper",
+  "version": "1.0.0",
+  "description": "Modular JSON scraper, interactive CLI, and Next.js web app for v20.kuramanime.ing",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "scrape:home": "node src/index.js home",
+    "scrape:list": "node src/index.js list",
+    "scrape:search": "node src/index.js search",
+    "scrape:genres": "node src/index.js genres",
+    "scrape:schedule": "node src/index.js schedule",
+    "scrape:anime": "node src/index.js anime",
+    "scrape:episode": "node src/index.js episode",
+    "web:dev": "npm --prefix web run dev",
+    "web:build": "npm --prefix web run build",
+    "web:start": "npm --prefix web run start"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "cheerio": "^1.0.0",
+    "picocolors": "^1.1.1"
+  }
+}

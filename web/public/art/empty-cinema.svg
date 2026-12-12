@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" fill="none">
+  <style>
+    @keyframes beamFlicker {
+      0%, 100% { opacity: 0.96; }
+      18% { opacity: 0.84; }
+      32% { opacity: 1; }
+      57% { opacity: 0.88; }
+      74% { opacity: 0.98; }
+      88% { opacity: 0.82; }
+    }
+    @keyframes reelSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pilotPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    @keyframes dustFloat {
+      0%, 100% { transform: translateY(0px); opacity: 0.45; }
+      50% { transform: translateY(-5px); opacity: 0.85; }
+    }
+    .beam { animation: beamFlicker 4.4s ease-in-out infinite; }
+    .reel-a { transform-origin: 52px 48px; animation: reelSpin 14s linear infinite; }
+    .reel-b { transform-origin: 77px 44px; animation: reelSpin 11s linear infinite; }
+    .pilot { animation: pilotPulse 2.8s ease-in-out infinite; }
+    .dust-a { animation: dustFloat 5.2s ease-in-out infinite; }
+    .dust-b { animation: dustFloat 6.6s ease-in-out -2.4s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .beam, .reel-a, .reel-b, .pilot, .dust-a, .dust-b { animation: none; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="beam" x1="88" y1="68" x2="318" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C4B0FF" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#C4B0FF" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#C4B0FF" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="floorFade" x1="0" y1="150" x2="0" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1F1936" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#151126" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="360" height="200" rx="16" fill="#151126" />
+  <rect x="0.75" y="0.75" width="358.5" height="198.5" rx="15.5" stroke="#322854" stroke-width="1.2" />
+
+  <rect x="242" y="34" width="88" height="58" rx="6" fill="#0B0914" stroke="#4B3D78" stroke-width="1.2" />
+  <line x1="250" y1="42" x2="262" y2="42" stroke="#6D4BD6" stroke-width="1.2" />
+  <line x1="250" y1="42" x2="250" y2="52" stroke="#6D4BD6" stroke-width="1.2" />
+  <line x1="322" y1="84" x2="310" y2="84" stroke="#6D4BD6" stroke-width="1.2" />
+  <line x1="322" y1="84" x2="322" y2="74" stroke="#6D4BD6" stroke-width="1.2" />
+
+  <polygon class="beam" points="92,66 242,34 242,92 92,76" fill="url(#beam)" />
+
+  <g stroke="#C6BCE0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <g class="reel-a">
+      <circle cx="52" cy="48" r="15" fill="#1F1936" stroke="#A396C4" />
+      <line x1="52" y1="36" x2="52" y2="60" stroke="#4B3D78" stroke-width="1" />
+      <line x1="40" y1="48" x2="64" y2="48" stroke="#4B3D78" stroke-width="1" />
+      <circle cx="52" cy="48" r="4" fill="#1F1936" stroke="#C4B0FF" />
+    </g>
+    <g class="reel-b">
+      <circle cx="77" cy="44" r="12" fill="#1F1936" stroke="#A396C4" />
+      <line x1="77" y1="34" x2="77" y2="54" stroke="#4B3D78" stroke-width="1" />
+      <line x1="67" y1="44" x2="87" y2="44" stroke="#4B3D78" stroke-width="1" />
+      <circle cx="77" cy="44" r="3.2" fill="#1F1936" stroke="#C4B0FF" />
+    </g>
+    <rect x="44" y="62" width="44" height="24" rx="4" fill="#1F1936" stroke="#C6BCE0" />
+    <path d="M88 67L96 64V78L88 75Z" fill="#2A2247" stroke="#F4F0FC" />
+    <line x1="66" y1="86" x2="66" y2="146" stroke="#4B3D78" />
+    <line x1="66" y1="98" x2="48" y2="146" stroke="#3E3263" />
+    <line x1="66" y1="98" x2="84" y2="146" stroke="#3E3263" />
+  </g>
+  <circle class="pilot" cx="53" cy="74" r="2.6" fill="#8C6BF2" />
+
+  <rect x="1" y="146" width="358" height="53" fill="url(#floorFade)" />
+  <line x1="24" y1="146" x2="336" y2="146" stroke="#322854" stroke-width="1" />
+  <g fill="#1F1936" stroke="#4B3D78" stroke-width="1.2">
+    <path d="M138 146V128C138 125 140 123 143 123H163C166 123 168 125 168 128V146" />
+    <path d="M178 146V128C178 125 180 123 183 123H203C206 123 208 125 208 128V146" />
+    <path d="M218 146V128C218 125 220 123 223 123H243C246 123 248 125 248 128V146" />
+    <path d="M258 146V128C258 125 260 123 263 123H283C286 123 288 125 288 128V146" />
+  </g>
+
+  <g class="dust-a" fill="#F4F0FC">
+    <circle cx="132" cy="64" r="1.2" />
+    <circle cx="185" cy="72" r="1.3" />
+    <circle cx="226" cy="68" r="0.8" />
+  </g>
+  <g class="dust-b" fill="#C4B0FF">
+    <circle cx="158" cy="56" r="0.9" />
+    <circle cx="208" cy="51" r="1.0" />
+    <circle cx="144" cy="84" r="0.8" opacity="0.55" />
+    <circle cx="306" cy="58" r="1.1" opacity="0.45" />
+  </g>
+</svg>

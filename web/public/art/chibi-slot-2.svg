@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <style>
+    @keyframes pulseBolt {
+      0%, 100% { opacity: 0.9; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+    @keyframes orbitRev {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .sigil { transform-origin: 60px 60px; animation: pulseBolt 3.6s ease-in-out infinite; }
+    .orbit { transform-origin: 60px 60px; animation: orbitRev 18s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .sigil, .orbit { animation: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4A3478" />
+      <stop offset="100%" stop-color="#22183B" />
+    </linearGradient>
+    <radialGradient id="glow2" cx="60" cy="60" r="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9B7EF4" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#9B7EF4" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="120" height="120" rx="22" fill="url(#bg2)" />
+  <circle cx="60" cy="60" r="42" fill="url(#glow2)" />
+  <g class="orbit">
+    <circle cx="60" cy="60" r="35" stroke="#C4B0FF" stroke-opacity="0.3" stroke-width="1.2" />
+    <circle cx="60" cy="25" r="3.2" fill="#F4C462" />
+    <circle cx="90" cy="77" r="2.5" fill="#C4B0FF" />
+    <circle cx="30" cy="77" r="2.5" fill="#C4B0FF" />
+  </g>
+  <!-- Inazuma-inspired electro crescent + play spark -->
+  <g class="sigil">
+    <path d="M62 34C48 34 38 45 38 60C38 74 49 86 64 86C74 86 82 80 85 72C79 75 73 75 67 73C56 70 50 58 53 47C55 41 58 37 62 34Z" fill="#C4B0FF" />
+    <polygon points="58,50 76,60 58,70" fill="#F4F0FC" />
+  </g>
+</svg>
