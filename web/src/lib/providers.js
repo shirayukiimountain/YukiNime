@@ -1,5 +1,8 @@
 export const PROVIDER_COOKIE = 'yukianime_provider';
-export const DEFAULT_PROVIDER = 'kuramanime';
+export const DEFAULT_PROVIDER =
+  String(process.env.NEXT_PUBLIC_DEFAULT_PROVIDER || 'anichin').toLowerCase() === 'kuramanime'
+    ? 'kuramanime'
+    : 'anichin';
 
 export const PROVIDERS = [
   {
@@ -19,7 +22,10 @@ export const PROVIDERS = [
 ];
 
 export function normalizeProvider(value) {
-  return String(value || '').toLowerCase() === 'anichin' ? 'anichin' : DEFAULT_PROVIDER;
+  const v = String(value || '').toLowerCase();
+  if (v === 'anichin') return 'anichin';
+  if (v === 'kuramanime') return 'kuramanime';
+  return DEFAULT_PROVIDER;
 }
 
 export function inferProviderFromId(id) {
